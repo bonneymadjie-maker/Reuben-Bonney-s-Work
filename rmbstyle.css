@@ -1,0 +1,560 @@
+/* ============================================
+   KNUST Engineering + MusicTheory Stylesheet
+   Author: Reuben Madjie Bonney
+   ============================================ */
+
+:root {
+  --knust-green: #0c3b2e;
+  --knust-green-light: #165c48;
+  --knust-gold: #d4af37;
+  --knust-gold-soft: #f5ecd0;
+  --bg: #f4f7f5;
+  --bg-alt: #e8efeb;
+  --surface: #ffffff;
+  --text: #18221e;
+  --text-muted: #4f5f59;
+  --border: #cfd9d4;
+  --success: #15803d;
+  --error: #b91c1c;
+  --shadow: 0 10px 28px rgba(12, 59, 46, 0.09);
+  --radius: 14px;
+}
+
+body.dark-mode {
+  --bg: #0c1512;
+  --bg-alt: #13221d;
+  --surface: #192c26;
+  --text: #eef3f1;
+  --text-muted: #a9bbb4;
+  --border: #2a463d;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header & Navigation */
+header#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--surface);
+  border-bottom: 3px solid var(--knust-gold);
+  padding: 14px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background-color: var(--knust-green);
+  color: var(--knust-gold);
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.brand h2 {
+  font-size: 1.2rem;
+  color: var(--knust-green);
+  line-height: 1.15;
+}
+
+body.dark-mode .brand h2 {
+  color: var(--knust-gold);
+}
+
+.brand-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+nav#nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav#nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav#nav-links a:hover,
+nav#nav-links a.active {
+  color: var(--knust-green);
+  border-bottom-color: var(--knust-gold);
+}
+
+body.dark-mode nav#nav-links a:hover,
+body.dark-mode nav#nav-links a.active {
+  color: var(--knust-gold);
+}
+
+.icon-btn {
+  background-color: var(--bg-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.menu-btn {
+  display: none;
+  background-color: var(--knust-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Hero Section (Pure CSS Music-Staff & KNUST Gradient Background) */
+section.hero {
+  position: relative;
+  min-height: 74vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  padding: 96px 24px;
+  background-color: #0c3b2e;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(212, 175, 55, 0.14) 0px,
+      rgba(212, 175, 55, 0.14) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    radial-gradient(circle at 20% 25%, rgba(212, 175, 55, 0.22), transparent 45%),
+    linear-gradient(135deg, #092c22 0%, #0c3b2e 55%, #175c48 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background-color: rgba(212, 175, 55, 0.18);
+  border: 1px solid var(--knust-gold);
+  color: var(--knust-gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 1.12rem;
+  color: #e6f0ec;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--knust-gold);
+  color: #0c241c;
+}
+
+.btn-primary:hover {
+  background-color: #e3c252;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn-outline-dark {
+  background-color: transparent;
+  color: var(--knust-green);
+  border-color: var(--knust-green);
+}
+
+body.dark-mode .btn-outline-dark {
+  color: var(--knust-gold);
+  border-color: var(--knust-gold);
+}
+
+.btn-sm {
+  margin-top: 14px;
+  padding: 9px 18px;
+  font-size: 0.88rem;
+  background-color: var(--knust-green);
+  color: #ffffff;
+}
+
+.btn-sm:hover {
+  background-color: var(--knust-green-light);
+}
+
+/* Sections */
+.section {
+  padding: 76px 0;
+}
+
+.alt-bg {
+  background-color: var(--bg-alt);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--knust-green);
+  margin-bottom: 8px;
+}
+
+body.dark-mode .section-title {
+  color: var(--knust-gold);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 38px;
+}
+
+/* About Section */
+.about-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--knust-gold);
+  border-radius: var(--radius);
+  padding: 34px;
+  max-width: 840px;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.about-highlights {
+  display: flex;
+  justify-content: center;
+  gap: 42px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.highlight-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.highlight-num {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--knust-green);
+}
+
+body.dark-mode .highlight-num {
+  color: var(--knust-gold);
+}
+
+.highlight-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Lessons Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  color: var(--knust-green);
+  margin-bottom: 10px;
+}
+
+body.dark-mode .card h3 {
+  color: var(--knust-gold);
+}
+
+.audio-status {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--knust-green);
+  min-height: 24px;
+}
+
+body.dark-mode .audio-status {
+  color: var(--knust-gold);
+}
+
+/* Solfa & Frequency Table */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+table.music-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+table.music-table thead {
+  background-color: var(--knust-green);
+  color: #ffffff;
+}
+
+table.music-table th,
+table.music-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+table.music-table tbody tr:nth-child(even) {
+  background-color: var(--bg-alt);
+}
+
+table.music-table tbody tr:hover {
+  background-color: var(--knust-gold-soft);
+  color: #18221e;
+}
+
+.solfa-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background-color: var(--knust-gold);
+  color: #0c241c;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.play-btn {
+  background-color: var(--knust-green);
+  color: #ffffff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.play-btn:hover {
+  background-color: var(--knust-green-light);
+}
+
+/* Quiz Box */
+.quiz-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 34px;
+  max-width: 660px;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background-color: var(--bg-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 20%;
+  background-color: var(--knust-gold);
+}
+
+.quiz-question {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.option-btn {
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--knust-green);
+}
+
+.option-btn.correct {
+  background-color: #dcfce7;
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.option-btn.incorrect {
+  background-color: #fee2e2;
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.quiz-result {
+  font-weight: 700;
+  min-height: 24px;
+  margin-bottom: 16px;
+}
+
+/* Footer */
+footer {
+  background-color: var(--knust-green);
+  color: #ffffff;
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 4px solid var(--knust-gold);
+}
+
+.footer-sub {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #d6e6e0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .menu-btn {
+    display: inline-block;
+  }
+
+  nav#nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--surface);
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 3px solid var(--knust-gold);
+    gap: 14px;
+  }
+
+  nav#nav-links.open {
+    display: flex;
+  }
+}

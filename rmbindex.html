@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reuben Madjie Bonney | MusicTheory — KNUST Engineering</title>
+  <link rel="stylesheet" href="rmbstyle.css">
+  <script src="rmbscript.js" defer></script>
+</head>
+<body>
+ 
+
+  <!-- Header & Navigation -->
+  <header id="navbar">
+    <div class="brand">
+      <span class="logo-mark">♪</span>
+      <div>
+        <h2>MusicTheory</h2>
+        <span class="brand-sub">Reuben Madjie Bonney • KNUST</span>
+      </div>
+    </div>
+
+    <nav id="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#solfa">Solfa Table</a>
+      <a href="#quiz">Quiz</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode" title="Toggle Theme">🌙</button>
+    </nav>
+
+    <button id="menu-toggle" class="menu-btn" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <!-- Hero Section with KNUST Music-Themed Background -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="badge">KNUST • College of Engineering</span>
+      <h1>Understand Music.<br>Hear It Like an Engineer.</h1>
+      <p>
+        Hi, I’m <strong>Reuben Madjie Bonney</strong>. Explore musical notes, major scales,
+        tonic solfa, and sound frequencies—one step at a time.
+      </p>
+      <div class="hero-actions">
+        <a href="#solfa" class="btn btn-primary">Explore Solfa Table</a>
+        <a href="#quiz" class="btn btn-outline">Take the Quiz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About This Project</h2>
+      <p class="section-subtitle">Where Engineering Precision Meets Musical Expression</p>
+
+      <div class="about-card">
+        <p>
+          As a student in the <strong>College of Engineering at Kwame Nkrumah University of Science and Technology (KNUST)</strong>,
+          I approach music with the same curiosity used to study signals, waves, and systems. Every musical note corresponds
+          to a measurable frequency in Hertz (Hz), and every scale follows a structured mathematical pattern.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <span class="highlight-num">7</span>
+            <span class="highlight-label">Natural Notes</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-num">440 Hz</span>
+            <span class="highlight-label">Standard A4 Pitch</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-num">5</span>
+            <span class="highlight-label">Interactive Quiz Items</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lessons Section -->
+  <section id="lessons" class="section alt-bg">
+    <div class="container">
+      <h2 class="section-title">Start With The Basics</h2>
+      <p class="section-subtitle">Core building blocks of music theory</p>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon">🎼</div>
+          <h3>Musical Notes</h3>
+          <p>Learn the seven natural musical notes (C, D, E, F, G, A, B) that form the foundation of Western music.</p>
+          <button class="btn btn-sm" onclick="playChord([261.63, 329.63, 392.00], 'C Major Triad')">Play C Major Chord</button>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🎹</div>
+          <h3>Major Scales</h3>
+          <p>Discover the step pattern (Whole–Whole–Half–Whole–Whole–Whole–Half) that builds every major scale.</p>
+          <button class="btn btn-sm" onclick="playScale()">Play C Major Scale</button>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🎧</div>
+          <h3>Ear Training</h3>
+          <p>Train your ear to distinguish pitch intervals, tonic solfa syllables, and harmonic relationships.</p>
+          <button class="btn btn-sm" onclick="playRandomNote()">Play Mystery Note</button>
+        </article>
+      </div>
+      <p id="audio-status" class="audio-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Solfa Scale & Frequency Table Section -->
+  <section id="solfa" class="section">
+    <div class="container">
+      <h2 class="section-title">The C Major Solfa Scale</h2>
+      <p class="section-subtitle">Click any note button below to hear its exact pitch synthesized in your browser</p>
+
+      <div class="table-wrapper">
+        <table class="music-table">
+          <thead>
+            <tr>
+              <th>Degree</th>
+              <th>Note</th>
+              <th>Solfa</th>
+              <th>Interval from C</th>
+              <th>Frequency (Hz)</th>
+              <th>Listen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1st (Tonic)</td>
+              <td><strong>C4</strong></td>
+              <td><span class="solfa-pill">Do</span></td>
+              <td>Root (Unison)</td>
+              <td>261.63 Hz</td>
+              <td><button class="play-btn" onclick="playNote(261.63, 'C4 (Do)')">▶ Play</button></td>
+            </tr>
+            <tr>
+              <td>2nd (Supertonic)</td>
+              <td><strong>D4</strong></td>
+              <td><span class="solfa-pill">Re</span></td>
+              <td>Major 2nd</td>
+              <td>293.66 Hz</td>
+              <td><button class="play-btn" onclick="playNote(293.66, 'D4 (Re)')">▶ Play</button></td>
+            </tr>
+            <tr>
+              <td>3rd (Mediant)</td>
+              <td><strong>E4</strong></td>
+              <td><span class="solfa-pill">Mi</span></td>
+              <td>Major 3rd</td>
+              <td>329.63 Hz</td>
+              <td><button class="play-btn" onclick="playNote(329.63, 'E4 (Mi)')">▶ Play</button></td>
+            </tr>
+            <tr>
+              <td>4th (Subdominant)</td>
+              <td><strong>F4</strong></td>
+              <td><span class="solfa-pill">Fa</span></td>
+              <td>Perfect 4th</td>
+              <td>349.23 Hz</td>
+              <td><button class="play-btn" onclick="playNote(349.23, 'F4 (Fa)')">▶ Play</button></td>
+            </tr>
+            <tr>
+              <td>5th (Dominant)</td>
+              <td><strong>G4</strong></td>
+              <td><span class="solfa-pill">So</span></td>
+              <td>Perfect 5th</td>
+              <td>392.00 Hz</td>
+              <td><button class="play-btn" onclick="playNote(392.00, 'G4 (So)')">▶ Play</button></td>
+            </tr>
+            <tr>
+              <td>6th (Submediant)</td>
+              <td><strong>A4</strong></td>
+              <td><span class="solfa-pill">La</span></td>
+              <td>Major 6th</td>
+              <td>440.00 Hz</td>
+              <td><button class="play-btn" onclick="playNote(440.00, 'A4 (La)')">▶ Play</button></td>
+            </tr>
+            <tr>
+              <td>7th (Leading Tone)</td>
+              <td><strong>B4</strong></td>
+              <td><span class="solfa-pill">Ti</span></td>
+              <td>Major 7th</td>
+              <td>493.88 Hz</td>
+              <td><button class="play-btn" onclick="playNote(493.88, 'B4 (Ti)')">▶ Play</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quiz Section -->
+  <section id="quiz" class="section alt-bg">
+    <div class="container">
+      <h2 class="section-title">Test Your Knowledge</h2>
+      <p class="section-subtitle">Interactive Music Theory &amp; Solfa Quiz</p>
+
+      <div class="quiz-box">
+        <div class="quiz-header">
+          <span id="question-counter">Question 1 of 5</span>
+          <span id="score-display">Score: 0</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+
+        <p id="question" class="quiz-question">Loading question...</p>
+
+        <div id="options-container" class="quiz-options"></div>
+
+        <p id="result" class="quiz-result" aria-live="polite"></p>
+
+        <div class="quiz-controls">
+          <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" style="display: none;">Next Question →</button>
+          <button id="restart-btn" class="btn btn-outline-dark" onclick="restartQuiz()" style="display: none;">Restart Quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <p><strong>Reuben Madjie Bonney</strong> • College of Engineering, KNUST</p>
+      <p class="footer-sub">© 2026 MusicTheory Personal Webpage • Built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+</body>
+</html>
